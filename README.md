@@ -1,5 +1,6 @@
 <p align="center">
-  <img src=".github/readme/logo.webp" alt="Космические рейнджеры 2: Сияние" width="700">
+  <img src=".github/readme/logo.webp#gh-dark-mode-only" alt="Космические рейнджеры 2: Сияние" width="700">
+  <img src=".github/readme/logo-light.webp#gh-light-mode-only" alt="Космические рейнджеры 2: Сияние" width="700">
 </p>
 
 <p align="center">
