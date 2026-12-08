@@ -1,0 +1,11 @@
+The attached sheet shows window frames from the interface of an old space game: glossy moulded blue plastic, a pale grey-blue screen, black display slots, small yellow lamps, grey metal clips, ventilation grilles, braided cables, orange-and-black hazard stripes.
+
+Draw ONE new window frame for the same interface, in exactly that manner, materials and palette. Front view, flat, no perspective, no shadow outside the frame.
+
+Canvas 1536x1024, landscape.
+- The frame fills almost the whole canvas, leaving a margin of about 30 px. The margin is flat solid pure green #00FF00.
+- Inside the frame there is one large screen: a rectangle with slightly rounded corners, filled with flat solid magenta #FF00FF. Nothing is drawn on the magenta: no texture, no glare, no lines.
+- On the top side, at the left, the frame grows into a low housing that holds one empty black display slot, about 430x60 px, for a title. The slot is empty: no text.
+- The left side, the right side, the bottom side and the top side to the right of the housing are straight bars about 40 px thick, each looking the same along its whole length (so the frame can be stretched later).
+- All decoration - lamps, clips, grilles, cables, a short hazard stripe - is gathered at the four corners, within 250 px of each corner. The middle parts of the sides are plain.
+- No text, no letters, no numbers, no logos anywhere.

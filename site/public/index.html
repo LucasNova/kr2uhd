@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сияние — Космические рейнджеры в 4K</title>
+  <meta name="description" content="«Сияние» — некоммерческий мод высокого разрешения для «Космические рейнджеры HD: Революция».">
+  <meta name="theme-color" content="#02050b">
+  <meta property="og:title" content="Сияние — Космические рейнджеры в 4K">
+  <meta property="og:description" content="Мод высокого разрешения для «Космические рейнджеры HD: Революция».">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kr2uhd.space/">
+  <link rel="canonical" href="https://kr2uhd.space/">
+  <link rel="preload" as="image" href="assets/sky-gas.webp">
+  <link rel="stylesheet" href="styles.css?v=4.5">
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"><i class="sky__gas"></i><i class="sky__stars"></i></div>
+  <main id="top">
+    <section class="hero" id="hero">
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__body">
+        <div class="logo">
+          <img class="logo__glow" data-glow="logo" src="assets/logo-glow.webp" alt="" width="1200" height="503">
+          <img class="logo__img" src="assets/logo.webp" alt="Космические рейнджеры 2" width="1800" height="755">
+        </div>
+        <h1 class="sub">
+          <img class="sub__glow" data-glow="sub" src="assets/sub-glow.webp" alt="" width="1200" height="160">
+          <img class="sub__img" src="assets/sub.webp" alt="Сияние" width="1200" height="160">
+        </h1>
+        <p class="hero__lead">Мод высокого разрешения</p>
+        <p class="hero__note">Оригинальный масштаб, троекратная детализация</p>
+        <div class="hero__cta">
+          <a class="btn btn--t btn--main" data-link="download" href="#release"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v9h4.5L12 18.5 5.500 11H10zM4 20h16v2.500H4z"/></svg>Скачать</a>
+          <a class="btn btn--r btn--patreon" data-link="patreon" href="#support" aria-label="Поддержать на Patreon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></svg>Patreon</a>
+          <a class="btn btn--l btn--boosty" data-link="boosty" href="#support" aria-label="Поддержать на Boosty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.661 14.337 6.801 0h6.362L11.88 4.444l-.038.077-3.378 11.733h3.15c-1.321 3.289-2.35 5.867-3.086 7.733-5.816-.063-7.442-4.228-6.02-9.155M8.554 24l7.67-11.035h-3.25l2.83-7.073c4.852.508 7.137 4.33 5.791 8.952C20.16 19.81 14.344 24 8.68 24h-.127z"/></svg>Boosty</a>
+        </div>
+      </div>
+      <a class="hero__down" href="#compare" aria-label="Дальше"></a>
+    </section>
+
+    <section class="section section--wide" id="compare">
+      <div class="car" id="car">
+        <div class="car__box">
+          <div class="car__frame" id="car-frame">
+            <div id="car-slides"></div>
+            <span class="cmp__label cmp__label--before" id="car-before"></span>
+            <span class="cmp__label cmp__label--after" id="car-after"></span>
+            <span class="car__line" aria-hidden="true"><i></i></span>
+            <span class="car__hint" aria-hidden="true">Зажмите и ведите линию</span>
+          </div>
+          <div class="car__rim"><h2 class="win__title">Было и стало</h2></div>
+        </div>
+        <p class="car__title" id="car-title" aria-live="polite"></p>
+        <div class="car__nav" id="car-nav" role="tablist" aria-label="Экраны"></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="win">
+        <h2 class="win__title">Изменения</h2>
+        <div class="rows" id="features-list"></div>
+      </div>
+      <div class="talk">
+        <img class="talk__who" src="assets/ui-gaal.webp" alt="" width="440" height="525">
+        <div class="tips" id="ai"></div>
+      </div>
+    </section>
+
+    <section class="section" id="release">
+      <div class="win win--split win--panel">
+        <h2 class="win__title">Версия и планы</h2>
+        <div class="release__card" id="release-card"></div>
+        <div class="release__side">
+          <div id="plans-box">
+            <h3>Планы</h3>
+            <dl class="plans" id="plans"></dl>
+          </div>
+          <div class="issues">
+            <p>Об ошибках пишите в Issues на GitHub.</p>
+            <a class="btn btn--sm btn--f btn--github" data-link="issues" href="#release"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C2.422 18.07 1.633 17.7 1.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Issues</a>
+          </div>
+          <div id="changelog"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="simple">
+        <div class="simple__head">
+          <img src="assets/ui-info.webp" alt="" width="99" height="99">
+          <h2>Поддержать</h2>
+        </div>
+        <div class="support">
+          <p>Мод полностью бесплатный, поддержка только по вашему усмотрению</p>
+          <div class="support__cta">
+            <a class="btn btn--r btn--patreon" data-link="patreon" href="#support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></svg>Patreon</a>
+            <a class="btn btn--l btn--boosty" data-link="boosty" href="#support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.661 14.337 6.801 0h6.362L11.88 4.444l-.038.077-3.378 11.733h3.15c-1.321 3.289-2.35 5.867-3.086 7.733-5.816-.063-7.442-4.228-6.02-9.155M8.554 24l7.67-11.035h-3.25l2.83-7.073c4.852.508 7.137 4.33 5.791 8.952C20.16 19.81 14.344 24 8.68 24h-.127z"/></svg>Boosty</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><span>«Космические рейнджеры HD: Революция» © <span class="nb">1С-Софтклаб</span>, <span class="nb">СНК-Games</span>. «Сияние» — неофициальный мод.</span></p>
+  </footer>
+
+  <noscript><p class="noscript">Список изменений и сравнения показываются скриптом: включите JavaScript.</p></noscript>
+  <script type="module" src="app.js?v=4.5"></script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+/* The page is built from the game's own interface as the mod redraws it: the stretchable window with a
+   pale screen, the dark panels of notes and tips, the buttons and the bottom panel (assets/ui-*.webp,
+   cut by scripts/make_assets.py). Text is Verdana, as in the game. */
+:root {
+  --bg: #02050b;
+  --text: #d3e4ec;
+  --dim: #86a0ae;
+  --edge: #031a2b;
+  --bezel-hi: #3ea6da;
+  --bezel: #166c9f;
+  --bezel-lo: #0b446d;
+  --screen: #c3d0d5;
+  --ink: #0c1820;
+  --ink-dim: #47596a;
+  --link: #1438a8;
+  --teal-hi: #4fd0df;
+  --teal: #1b9bb2;
+  --teal-lo: #0b6a85;
+  --amber-hi: #ffd668;
+  --amber: #f0a81e;
+  --amber-lo: #c97a08;
+  /* Verdana is the face the game's bitmap fonts are baked from. */
+  --body: Verdana, "DejaVu Sans", Geneva, sans-serif;
+  --wrap: min(1320px, 100% - 24px);
+  /* Site pixels per pixel of the pictures (they are three times the original game). */
+  --k: 0.5;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 var(--body);
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font: bold 15px/1.3 var(--body); }
+p { margin: 0; }
+
+/* A word with a hyphen is not broken at it ("3D-моделирование"). */
+.nb { white-space: nowrap; }
+
+/* ---------- buttons: the slabs of the game's settings window, stretched in the middle ---------- */
+
+.btn {
+  --slab: url("assets/ui-slab-p.webp");
+  --slab-d: url("assets/ui-slab-p-d.webp");
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: calc(153px * var(--bk, 0.34));
+  padding: calc(8px * var(--bk, 0.34)) calc(120px * var(--bk, 0.34)) 0;
+  color: #fff;
+  font: bold 14px/1 var(--body);
+  text-decoration: none;
+  text-shadow: 0 1px 2px #014352;
+  white-space: nowrap;
+}
+
+/* Slanted ends, as on the game's "Space" and "Planet" tabs. Neighbours share the slant of the gap
+   between them: r ( \, lr \ \, l \ ). t is the lone trapezoid / \. */
+.btn--l { --slab: url("assets/ui-slab-l.webp"); --slab-d: url("assets/ui-slab-l-d.webp"); }
+.btn--r { --slab: url("assets/ui-slab-r.webp"); --slab-d: url("assets/ui-slab-r-d.webp"); }
+.btn--lr { --slab: url("assets/ui-slab-lr.webp"); --slab-d: url("assets/ui-slab-lr-d.webp"); }
+.btn--t { --slab: url("assets/ui-slab-t.webp"); --slab-d: url("assets/ui-slab-t-d.webp"); }
+.btn--f { --slab: url("assets/ui-slab-f.webp"); --slab-d: url("assets/ui-slab-f-d.webp"); }
+.btn--v { --slab: url("assets/ui-slab-v.webp"); --slab-d: url("assets/ui-slab-v-d.webp"); }
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-image: var(--slab) 0 180 0 180 fill / 0 calc(180px * var(--bk, 0.34)) stretch;
+}
+
+/* The game has no picture for a slab under the pointer: it is lit a little. Pressed is the game's own:
+   the glow goes, the slab sinks into a dark edge. */
+.btn:hover::before, .btn:focus-visible::before { filter: brightness(1.18); }
+.btn:active::before { border-image-source: var(--slab-d); filter: none; }
+.btn:active { padding-top: calc(8px * var(--bk, 0.34) + 2px); }
+.btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Patreon, Boosty, GitHub: the same slab turned to the colour of their logos. */
+.btn--patreon { --tint: hue-rotate(168deg) saturate(1.15); }
+.btn--boosty { --tint: hue-rotate(-166deg) saturate(1.35) brightness(1.08); }
+.btn--github { --tint: grayscale(0.92) brightness(0.42) contrast(1.25); }
+.btn[class*="--patreon"]::before, .btn--boosty::before, .btn--github::before { filter: var(--tint); }
+.btn--patreon:hover::before, .btn--boosty:hover::before, .btn--github:hover::before,
+.btn--patreon:focus-visible::before, .btn--boosty:focus-visible::before, .btn--github:focus-visible::before { filter: var(--tint) brightness(1.2); }
+.btn--patreon:active::before, .btn--boosty:active::before, .btn--github:active::before { filter: var(--tint); }
+.btn--patreon, .btn--boosty { text-shadow: 0 1px 2px rgba(70, 10, 0, 0.8); }
+.btn--github { text-shadow: 0 1px 2px #000; }
+
+.btn--sm { --bk: 0.25; font-size: 12px; }
+
+/* The main button, "Download": larger, in capitals, dark. */
+.btn--main { --bk: 0.44; gap: 12px; font-size: 17px; letter-spacing: 0.14em; text-transform: uppercase; text-shadow: 0 1px 2px #000; }
+.btn--main::before { filter: grayscale(0.92) brightness(0.42) contrast(1.25); }
+.btn--main:hover::before, .btn--main:focus-visible::before { filter: grayscale(0.92) brightness(0.6) contrast(1.25); }
+.btn--main:active::before { filter: grayscale(0.92) brightness(0.42) contrast(1.25); }
+.btn svg { flex: none; width: 1.2em; height: 1.2em; fill: currentColor; }
+
+.btn[data-soon]::after {
+  content: "скоро";
+  padding: 3px 7px 4px;
+  border-radius: 999px;
+  background: rgba(1, 30, 42, 0.75);
+  color: #bfe6f0;
+  font-size: 10px;
+  font-weight: normal;
+  text-shadow: none;
+}
+
+/* ---------- the sky behind the whole page ----------
+   The nebula of space of the mod, its gas and its stars apart (make_assets.py, sky). Both are squares
+   taller than the window. They are far away, so they move a little: scrolling the whole page carries the
+   gas and the stars together by 5% of their size (--sp: 0..1, app.js).
+   --mx, --my: the pointer, -1..1. */
+
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
+
+.sky i {
+  --sp: 0;
+  --mx: 0;
+  --my: 0;
+  /* the hero shows 64% of the nebula's width, as the menu of the game does */
+  --size: max(156vw, 135vh);
+  position: absolute;
+  left: calc(50vw - var(--size) * 0.545);
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  will-change: transform;
+  transform: translate3d(calc(var(--mx) * var(--drift)), calc(var(--my) * var(--drift) - var(--from) - (var(--to) - var(--from)) * var(--sp)), 0);
+}
+
+.sky__gas { --drift: -5px; --from: calc(var(--size) * 0.16); --to: calc(var(--size) * 0.21); background-image: url("assets/sky-gas.webp"); }
+.sky__stars { --drift: -5px; --from: calc(var(--size) * 0.16); --to: calc(var(--size) * 0.21); background-image: url("assets/sky-stars.webp"); mix-blend-mode: screen; }
+
+/* The sections below the hero: the sky a little dimmer under the text. */
+.sky::after { content: ""; position: absolute; inset: 0; background: rgba(2, 5, 11, calc(0.35 * var(--dim, 0))); }
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 80px 20px 100px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(2, 5, 11, 0.5) 0%, transparent 22%);
+}
+
+.hero__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(900px, 100%);
+  text-align: center;
+}
+
+.logo, .sub { position: relative; margin: 0; }
+/* The logo's picture has room for its rays about the plate: the plate is 65% of its width and 41% of
+   its height. The margins bring the plate to 83% of the column and take the empty room back. */
+.logo { width: 128%; margin: -11% -14% 0; }
+.logo__img, .sub__img { position: relative; display: block; width: 100%; height: auto; }
+
+/* The light under them: a still picture, replaced by a live canvas (glow.js). */
+.logo__glow, .sub__glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+img.logo__glow, img.sub__glow { opacity: 0.6; }
+
+/* As in the menu: the subtitle a little wider than the plate, close under it. */
+.sub { width: 90%; margin-top: -12.6%; }
+
+.hero__lead { margin-top: 10px; font-size: clamp(16px, 1.9vw, 19px); color: #fff; text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.hero__note { margin-top: 6px; font-size: 13px; color: #b4c8d2; text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+
+.hero__cta {
+  display: grid;
+  /* "Download" above, wide; the two ways to support under it */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 0;
+  /* The logo picture has a glow margin; 80% is the width of the plate itself. */
+  width: 80%;
+  margin-top: 34px;
+}
+
+/* Neighbours move into each other's slant, so the gap between them is a narrow slanted slit. */
+.hero__cta .btn + .btn + .btn, .support__cta .btn + .btn { margin-left: calc(-24px * var(--bk, 0.34)); }
+.hero__cta .btn { --bk: 0.36; padding-inline: 10px; font-size: 15px; }
+.hero__cta .btn--main { --bk: 0.5; grid-column: 1 / -1; font-size: 19px; }
+
+/* "Further": two thin chevrons, one after the other, lit in turn. */
+.hero__down {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  width: 56px;
+  height: 44px;
+  margin-left: -28px;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.hero__down::before,
+.hero__down::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-right: 2px solid #9fefff;
+  border-bottom: 2px solid #9fefff;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  filter: drop-shadow(0 0 4px #29c4ee) drop-shadow(0 0 10px rgba(41, 196, 238, 0.6));
+  animation: down 2.4s ease-in-out infinite;
+}
+
+.hero__down::after { top: 16px; animation-delay: 0.3s; }
+
+.hero__down:hover { opacity: 1; }
+
+@keyframes down {
+  0%, 100% { opacity: 0.25; translate: 0 -3px; }
+  50% { opacity: 1; translate: 0 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__down::before, .hero__down::after { animation: none; }
+}
+
+/* ---------- sections, titles, windows ---------- */
+
+.section { width: var(--wrap); margin: 0 auto; padding: clamp(56px, 8vw, 96px) 0 0; }
+
+/* The window: a massive frame drawn by the picture generator after the game's windows, cut into nine
+   pieces. --s: site pixels per pixel of that picture. Its black slot at the top left holds the title. */
+.win {
+  --s: 0.62;
+  border-image: url("assets/ui-frame-fill.webp") 190 250 170 680 fill / calc(190px * var(--s)) calc(250px * var(--s)) calc(170px * var(--s)) calc(680px * var(--s)) stretch;
+}
+
+.win {
+  position: relative;
+  min-height: calc(380px * var(--s));
+  padding: calc(110px * var(--s) + 22px) calc(46px * var(--s) + 30px) calc(61px * var(--s) + 24px) calc(47px * var(--s) + 30px);
+  color: var(--ink);
+}
+
+/* Fine horizontal lines of the game's screens over the flat screen colour. */
+.win::before {
+  content: "";
+  position: absolute;
+  inset: calc(108px * var(--s)) calc(46px * var(--s)) calc(61px * var(--s)) calc(47px * var(--s));
+  border-radius: calc(40px * var(--s));
+  /* (over the screen colour itself: it hides the hair-thin seams between the stretched pieces of the frame) */
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 3px), rgb(189, 213, 219);
+  pointer-events: none;
+}
+
+.win > * { position: relative; }
+
+.win > .win__title, .car__rim > .win__title {
+  position: absolute;
+  left: calc(133px * var(--s));
+  top: calc(22px * var(--s));
+  display: grid;
+  place-items: center;
+  width: calc(480px * var(--s));
+  height: calc(60px * var(--s));
+  color: #8fe9f5;
+  font-size: clamp(9px, calc(24px * var(--s)), 15px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Another frame of the same set: a slim tube held by small metal collars at the corners (the "Version
+   and plans" block). */
+.win--panel {
+  border-image: url("assets/ui-frame2-fill.webp") 112 195 82 750 fill / calc(112px * var(--s)) calc(195px * var(--s)) calc(82px * var(--s)) calc(750px * var(--s)) stretch;
+  padding: calc(82px * var(--s) + 26px) calc(28px * var(--s) + 30px) calc(38px * var(--s) + 24px) calc(28px * var(--s) + 30px);
+}
+.win--panel::before { inset: calc(82px * var(--s)) calc(28px * var(--s)) calc(38px * var(--s)) calc(28px * var(--s)); border-radius: calc(55px * var(--s)); }
+.win--panel > .win__title { left: calc(185px * var(--s)); top: calc(17px * var(--s)); width: calc(480px * var(--s)); height: calc(50px * var(--s)); }
+
+.win h3 { color: var(--ink); }
+.win p + p { margin-top: 10px; }
+
+.win--split { display: grid; grid-template-columns: 300px 1fr; gap: 0 28px; }
+.win--split > * { min-width: 0; }
+.win--split > .release__side { padding-left: 28px; border-left: 3px dotted #7f97a3; }
+
+/* The note about AI tools is said by a Gaalian of the government screen: the game's tips bubble,
+   its tail at his head. */
+.talk { display: grid; grid-template-columns: 200px 1fr; align-items: end; margin-top: 18px; }
+.talk__who { width: 200px; height: auto; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+
+.tips {
+  margin: 0 0 130px calc(-60px * var(--k));
+  padding: 22px 34px calc(40px * var(--k) + 22px) calc(100px * var(--k) + 30px);
+  border-image: url("assets/ui-tips.webp") 57 564 195 642 fill / calc(57px * var(--k)) calc(564px * var(--k)) calc(195px * var(--k)) calc(642px * var(--k)) round;
+  color: var(--text);
+}
+
+.tips h3 { margin-bottom: 10px; color: #8fe9f5; letter-spacing: 0.08em; text-transform: uppercase; }
+.tips p { max-width: 880px; }
+.tips p + p { margin-top: 10px; }
+
+/* The game's note panel: a frame for an icon in the corner, a dotted line under the heading. */
+.simple {
+  padding: 0 calc(60px * var(--k) + 10px) calc(60px * var(--k)) calc(37px * var(--k));
+  border-image: url("assets/ui-simple.webp") 198 363 183 357 fill / calc(198px * var(--k)) calc(363px * var(--k)) calc(183px * var(--k)) calc(357px * var(--k)) round;
+  color: var(--text);
+}
+
+.simple__head { display: flex; align-items: center; gap: calc(40px * var(--k)); height: calc(178px * var(--k)); padding-top: calc(10px * var(--k)); }
+.simple__head img { width: calc(128px * var(--k)); height: calc(128px * var(--k)); padding: calc(15px * var(--k)); }
+.simple__head h2 { font-size: 15px; color: #8fe9f5; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ---------- compare ---------- */
+
+.section--wide { width: 100%; overflow-x: clip; }
+
+/* The pictures take nearly the whole width of the window, so that the difference is seen at full size:
+   a margin is left at the sides, and the slim frame goes all the way round. Never taller than the
+   window. --w: the width of the pictures. */
+.car { --s: 0.8; --w: min(100% - 2 * max(28px, 3.5vw), (100vh - 120px) * 16 / 9); }
+
+.car__box { position: relative; width: var(--w); margin: calc(52px * var(--s)) auto calc(26px * var(--s)); }
+
+.car__rim {
+  position: absolute;
+  z-index: 3;
+  inset: calc(-44px * var(--s)) calc(-22px * var(--s)) calc(-22px * var(--s)) calc(-22px * var(--s));
+  border-image: url("assets/ui-slim.webp") 90 90 80 560 / calc(90px * var(--s)) calc(90px * var(--s)) calc(80px * var(--s)) calc(560px * var(--s)) stretch;
+  pointer-events: none;
+}
+
+.car__rim > .win__title {
+  left: calc(64px * var(--s));
+  top: calc(10px * var(--s));
+  width: calc(404px * var(--s));
+  height: calc(42px * var(--s));
+  font-size: clamp(8px, calc(19px * var(--s)), 14px);
+}
+
+.car__frame {
+  --pos: 50%;
+  --zoom: 1;
+  --px: 0%;
+  --py: 0%;
+  position: relative;
+  container-type: size;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+.slide.is-on { opacity: 1; }
+.slide__layer { position: absolute; inset: 0; overflow: hidden; }
+/* The mod's side: everything to the right of a line through --pos that runs like "\", 45 degrees. */
+.slide__layer--after { clip-path: polygon(calc(var(--pos) - 50cqh) 0, 300% 0, 300% 100%, calc(var(--pos) + 50cqh) 100%); }
+.slide__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.slide--pan .slide__media { transform: scale(var(--zoom)) translate(var(--px), var(--py)); will-change: transform; }
+
+/* The labels lie on the game's slabs, as the buttons do, slanted as the line between the two pictures:
+   the original's is dark, the mod's is lit. */
+.cmp__label, .car__hint {
+  --bk: 0.21;
+  position: absolute;
+  z-index: 2;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  height: calc(153px * var(--bk));
+  padding: calc(8px * var(--bk)) calc(130px * var(--bk)) 0;
+  font: bold 12px/1 var(--body);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cmp__label::before, .car__hint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-image: url("assets/ui-slab-lr.webp") 0 180 0 180 fill / 0 calc(180px * var(--bk)) stretch;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+}
+
+.cmp__label { top: calc(20px * var(--s) + 14px); }
+.cmp__label--before { left: 18px; color: #c9d3d8; text-shadow: 0 1px 2px #000; }
+.cmp__label--before::before, .car__hint::before { filter: grayscale(0.92) brightness(0.42) contrast(1.25) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55)); }
+.cmp__label--after { right: 18px; color: #fff; text-shadow: 0 1px 2px #014352; }
+.car__hint::before { border-image-source: url("assets/ui-slab-p.webp"); }
+
+.car__line {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: var(--pos);
+  width: 2px;
+  height: 142cqh;
+  margin: -71cqh 0 0 -1px;
+  transform: rotate(-45deg);
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 20, 35, 0.6);
+  pointer-events: none;
+}
+
+.car__line i {
+  position: absolute;
+  top: calc(50% + var(--knob, 0px));
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+  transform: rotate(45deg);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M10 6v12l-7-6zM14 6v12l7-6z'/%3E%3C/svg%3E") center / 24px no-repeat,
+    radial-gradient(circle at 40% 30%, #35c6da, #0a7f97 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.car__frame:active { cursor: grabbing; }
+
+.car__hint { bottom: 20px; left: 50%; transform: translateX(-50%); color: #fff; text-shadow: 0 1px 2px #000; transition: opacity 0.4s; }
+.car__frame.is-used .car__hint { opacity: 0; }
+
+.car__title { display: none; margin-top: 8px; text-align: center; font-weight: bold; color: #8fe9f5; }
+
+/* The screens: plain names on one thin line; the line under the current one fills as its time runs. */
+.car__nav { display: flex; width: min(var(--w), var(--wrap)); margin: 12px auto 0; border-bottom: 1px solid #0e4a70; }
+
+.car__seg {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 9px 4px 11px;
+  border: 0;
+  background: none;
+  color: #6f8a99;
+  font: 12px/1 var(--body);
+  cursor: pointer;
+}
+
+.car__seg i { position: absolute; left: 0; bottom: -1px; width: calc(var(--p, 0) * 100%); height: 2px; background: #5fe6f5; }
+.car__seg span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.car__seg:hover { color: #cfe9f2; }
+.car__seg[aria-selected="true"] { color: #fff; font-weight: bold; }
+.car__seg:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+@media (max-width: 1250px) {
+  .car__title { display: block; }
+  .car__nav { gap: 3px; border-bottom: 0; }
+  .car__seg { flex: 1; height: 14px; padding: 0; border-bottom: 2px solid #0e4a70; }
+  .car__seg span { display: none; }
+  .car__seg i { bottom: -2px; }
+}
+
+/* ---------- what is changed: rows on the screen ---------- */
+
+.row {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 10px 0;
+}
+
+.row + .row { border-top: 3px dotted #7f97a3; }
+/* A group of rows: its name in a small black display slot, as the window's title has, and a line running
+   on from it to the edge. */
+.rows__head {
+  position: relative;
+  width: fit-content;
+  min-width: 150px;
+  margin: 0 0 6px;
+  padding: 6px 16px 7px;
+  border: 2px solid #1479a3;
+  border-radius: 12px;
+  background: #020b12;
+  box-shadow: inset 0 1px 3px #000, 0 1px 0 rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.win .rows__head { color: #8fe9f5; }
+.rows__head::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 2px);
+  top: 50%;
+  width: 100vw;
+  height: 2px;
+  margin-top: -1px;
+  background: #1479a3;
+}
+.rows { overflow: hidden; }
+.row + .rows__head { margin-top: 26px; }
+.row:not(:has(.row__tag:not(:empty))) .row__text { grid-column: 2 / -1; }
+.row__text { color: #22313c; }
+.row__tag { color: var(--link); text-align: right; }
+
+/* ---------- release ---------- */
+
+.release__card { display: flex; flex-direction: column; }
+.release__card .btn { margin-top: auto; }
+
+.release__ver { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.release__ver b { font-size: 22px; }
+
+.release__meta { margin: 14px 0 26px; padding: 0; list-style: none; }
+.release__meta li { padding-top: 12px; border-top: 3px dotted #7f97a3; }
+.release__meta span, .release__ver span { display: block; color: var(--ink-dim); }
+
+.plans { display: grid; grid-template-columns: auto 1fr; gap: 0 24px; margin: 8px 0 0; }
+.plans dt, .plans dd { margin: 0; padding: 11px 0; }
+.plans dt { font-weight: bold; }
+.plans dt:nth-of-type(n + 2), .plans dd:nth-of-type(n + 2) { border-top: 3px dotted #7f97a3; }
+.plans dd span { display: block; }
+
+.issues { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 6px; padding-top: 14px; border-top: 3px dotted #7f97a3; }
+
+.log { margin-top: 16px; padding-top: 12px; border-top: 3px dotted #7f97a3; }
+.log summary { display: flex; justify-content: space-between; gap: 14px; cursor: pointer; font-weight: bold; }
+.log time { font-weight: normal; color: var(--ink-dim); }
+.log ul { margin: 8px 0 0; padding-left: 20px; }
+.log__note { margin-top: 8px; color: var(--ink-dim); }
+#changelog:empty { display: none; }
+
+/* ---------- support ---------- */
+
+.support { display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; padding: 22px 0 6px calc(11px * var(--k)); }
+.support__cta { display: flex; gap: 0; }
+.support__cta .btn { min-width: 170px; }
+
+/* ---------- footer: the game's bottom panel ---------- */
+
+/* The rights line lies on the long tube of the game's bottom panel, where the game writes its messages.
+   Only the tube is taken (the panel's blocks with buttons at its ends are left out): it lies at the very
+   bottom of the page and runs out of the window at both sides. */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(95px * var(--k));
+  margin-top: clamp(56px, 8vw, 96px);
+  padding: 4px 16px;
+  background: url("assets/ui-tube.webp") left top / auto 100% repeat-x;
+}
+
+.foot p {
+  width: var(--wrap);
+  text-align: center;
+  text-wrap: balance;
+  font-size: 11px;
+  line-height: 1.3;
+  color: #c4e3ee;
+  text-shadow: 0 1px 1px #012;
+}
+
+.noscript { padding: 16px; text-align: center; }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 860px) {
+  :root { --k: 0.4; }
+  .win { --s: 0.5; }
+  .car { --s: 0.6; }
+  .win--split { grid-template-columns: 1fr; gap: 20px 0; }
+  .win--split > .release__side { padding: 16px 0 0; border-left: 0; border-top: 3px dotted #7f97a3; }
+  .release__card .btn { margin-top: 0; }
+  .row { grid-template-columns: 1fr auto; }
+  .row__text { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (max-width: 620px) {
+  .hero__cta { grid-template-columns: 1fr; gap: 8px; width: min(380px, 100%); }
+  .hero__cta .btn + .btn + .btn { margin-left: 0; }
+  .hero__cta .btn--main { --bk: 0.42; font-size: 17px; }
+}
+
+@media (max-width: 560px) {
+  :root { --k: 0.26; }
+  .win { --s: 0.34; padding-inline: calc(47px * var(--s) + 14px); }
+  .car { --s: 0.42; }
+  body { font-size: 13px; }
+  .hero { padding: 70px 16px 90px; }
+  .logo { width: 142%; margin: -12% -21% 0; }
+  .sub { width: 100%; margin-top: -14%; }
+  .row { grid-template-columns: 1fr; }
+  .row__tag { text-align: left; }
+  .cmp__label, .car__hint { --bk: 0.16; font-size: 10px; }
+  .cmp__label { top: 8px; }
+  .cmp__label--before { left: 8px; }
+  .cmp__label--after { right: 8px; }
+  .car__hint { bottom: 8px; }
+  .car__line i { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+  .plans { grid-template-columns: 1fr; }
+  .plans dd { padding-top: 0; }
+  .plans dd:nth-of-type(n + 2) { border-top: 0; }
+  .issues { flex-direction: column; align-items: stretch; }
+  .talk { grid-template-columns: 84px 1fr; }
+  .talk__who { width: 84px; }
+  .tips { margin: 0 0 54px -10px; }
+  .support { justify-content: center; text-align: center; }
+  .support__cta { flex-direction: column; gap: 8px; width: 100%; }
+  .support__cta .btn + .btn { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

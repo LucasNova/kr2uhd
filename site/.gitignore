@@ -1,0 +1,13 @@
+# Pictures built by scripts/make_assets.py from work/. The owner allowed the site's own pictures
+# into git on 09.12.2026; the ones below are built but not used by the page.
+/public/assets/arcade-*
+/public/assets/menu-after.webp
+/public/assets/nebula-*
+/public/assets/quest-*
+/public/assets/ui-frame.webp
+/public/assets/ui-frame2.webp
+/public/assets/ui-tag*.webp
+/public/assets/ui-tips-icon.webp
+
+# Working notes on the site: kept on disk only.
+/README.md

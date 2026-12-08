@@ -1,0 +1,12 @@
+The attached sheet shows window frames from the interface of an old space game: glossy moulded blue plastic, a pale grey-blue screen, black display slots, small yellow lamps, grey metal clips, ventilation grilles, braided cables, orange-and-black hazard stripes. Notice the shapes: everything is soft and rounded, organic, like blown plastic and bent tubes; there are no sharp straight-cut corners and no flat angular plates.
+
+Draw ONE new window frame for the same interface, in exactly that manner, materials, palette and softness of shapes, but a different design than the frames on the sheet. Front view, flat, no perspective, no shadow outside the frame.
+
+Canvas 1536x1024, landscape.
+- The frame fills almost the whole canvas, leaving a margin of about 40 px. The margin is flat solid pure green #00FF00.
+- Inside the frame there is one large screen: a rectangle with generously rounded corners (radius about 45 px), filled with flat solid magenta #FF00FF. Nothing is drawn on the magenta: no texture, no glare, no lines.
+- On the top side, at the left, the frame widens a little into a low, flat, slim housing with rounded ends (only about 12 px of plastic around the slot, no bulge above it) that holds one empty black display slot with rounded ends, about 430x60 px, for a title. The slot is empty: no text.
+- The frame is a SLIM glossy blue tube, light and elegant, not bulky: thin like a pipe. Its four outer corners are round bends. At each corner the tube is held by a rounded grey metal collar (a smooth curved band, as the clips on the sheet), and next to the collars sit a pair of small round yellow lamps or a small oval grille with rounded slots. Different corners may carry different details, as on the sheet.
+- The left side, the right side, the bottom side and the top side to the right of the housing are straight tubes only about 20 px thick, each looking the same along its whole length (so the frame can be stretched later).
+- The collars, lamps and grilles are small and modest (a collar is barely wider than the tube). All decoration is gathered at the four corners, within 160 px of each corner. The middle parts of the sides are plain.
+- No cables and no hazard stripes this time. Nothing angular, nothing chamfered, no rivets, no flat plates. No text, no letters, no numbers, no logos anywhere.

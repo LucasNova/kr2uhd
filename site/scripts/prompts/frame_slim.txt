@@ -1,0 +1,11 @@
+The attached picture is a window frame from the interface of an old space game: glossy moulded blue plastic, a black display slot for a title, small yellow lamps, grey metal clips, ventilation grilles, braided cables, orange-and-black hazard stripes.
+
+Draw ONE new frame of the same set, same material and palette, but SLIM and quiet: it will surround a screenshot and must not draw attention to itself. Front view, flat, no perspective, no shadow outside the frame.
+
+Canvas 1536x1024, landscape.
+- The frame fills almost the whole canvas, leaving a margin of about 30 px. The margin is flat solid pure green #00FF00.
+- Inside the frame there is one large rectangle with small rounded corners, filled with flat solid magenta #FF00FF. Nothing is drawn on the magenta.
+- All four sides are thin straight bars about 14 px thick: a simple glossy blue tube with a dark outline, the same along its whole length.
+- On the top side, at the left, the bar widens into a small low tab that holds one empty black display slot, about 360x44 px, for a title. The slot is empty: no text.
+- Decoration is minimal and small: at each corner a neat rounded joint a little thicker than the bar, with one tiny yellow lamp or one small grey clip. No cables, no grilles, no hazard stripes, no large housings.
+- No text, no letters, no numbers, no logos anywhere.
