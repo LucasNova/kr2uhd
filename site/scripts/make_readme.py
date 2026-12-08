@@ -1,4 +1,4 @@
-"""Pictures of the repository page (README.md): the logo with its light on a transparent ground and
+"""Pictures of the repository page (README.md): the logo with its light on a dark plate and
 close-up pairs "original / mod" cut 1:1 from the site's comparisons.
 
     python site/scripts/make_readme.py
@@ -40,12 +40,12 @@ def banner():
     box = page.getchannel("A").point(lambda v: 255 if v > 6 else 0).getbbox()
     page = page.crop((0, box[1], w, box[3]))
     page = page.resize((1400, round(page.height * 1400 / w)), Image.LANCZOS)
-    page.save(OUT + "logo.webp", quality=92, method=6)
-    # For the light theme of GitHub the same on a dark plate: the white subtitle is lost on white.
+    # On a dark plate of GitHub's dark ground: one picture for both themes, since the white subtitle
+    # is lost on white and the choice of a picture by theme does not hold everywhere.
     plate = Image.new("RGBA", page.size, (0, 0, 0, 0))
-    ImageDraw.Draw(plate).rounded_rectangle((0, 0, page.width - 1, page.height - 1), 28, fill=(8, 10, 18, 255))
+    ImageDraw.Draw(plate).rounded_rectangle((0, 0, page.width - 1, page.height - 1), 28, fill=(13, 17, 23, 255))
     plate.alpha_composite(page)
-    plate.save(OUT + "logo-light.webp", quality=92, method=6)
+    plate.save(OUT + "logo.webp", quality=92, method=6)
     print("logo", page.size)
 
 

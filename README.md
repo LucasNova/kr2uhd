@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/logo.webp">
-    <img src=".github/readme/logo-light.webp" alt="Космические рейнджеры 2: Сияние" width="700">
-  </picture>
+  <img src=".github/readme/logo.webp" alt="Космические рейнджеры 2: Сияние" width="700">
 </p>
 
 <p align="center">
