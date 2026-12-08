@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="site/public/assets/logo.webp" alt="Космические рейнджеры 2" width="560"><br>
-  <img src="site/public/assets/sub.webp" alt="Сияние" width="360">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/logo.webp">
+    <img src=".github/readme/logo-light.webp" alt="Космические рейнджеры 2: Сияние" width="700">
+  </picture>
 </p>
 
 <p align="center">
@@ -14,12 +16,13 @@
   <a href="https://github.com/LucasNova/kr2uhd/issues"><b>Сообщить об ошибке</b></a>
 </p>
 
-| Оригинальная игра | Сияние |
-|---|---|
-| ![Оригинал](site/public/assets/g-equip-before.webp) | ![Сияние](site/public/assets/g-equip-after.webp) |
-| ![Оригинал](site/public/assets/g-space-before.webp) | ![Сияние](site/public/assets/g-space-after.webp) |
+<p align="center">
+  <img src=".github/readme/g-equip.webp" alt="Оборудование: оригинал и Сияние" width="882"><br><br>
+  <img src=".github/readme/g-ship.webp" alt="Экран корабля: оригинал и Сияние" width="882"><br><br>
+  <img src=".github/readme/g-space.webp" alt="Земля: оригинал и Сияние" width="882">
+</p>
 
-Больше сравнений — на [сайте](https://kr2uhd.space).
+Фрагменты экрана 3840×2160 без уменьшения. Больше сравнений — на [сайте](https://kr2uhd.space).
 
 ## Изменения
 
