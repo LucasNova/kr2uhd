@@ -412,7 +412,7 @@ def logo() -> None:
 
 def share() -> None:
     """What other sites show of the page: the picture of a link (og.jpg, 1200x630: the page's sky, the
-    logo and the subtitle with their lights) and the tab's icon (the mod's icon, work/icon)."""
+    logo and the subtitle with their lights) and the tab's icon (the mod's icon, work/icon/out)."""
     w, h = 1200, 630
     gas = src("site/public/assets/sky-gas.webp").convert("RGB")
     stars = src("site/public/assets/sky-stars.webp").convert("RGB")
@@ -433,9 +433,10 @@ def share() -> None:
     lay("sub-glow", 760, 420, 0.7)
     lay("sub", 760, 420)
     card.convert("RGB").save(os.path.join(ROOT, OUT, "og.jpg"), quality=88, optimize=True)
-    icon = src("work/icon/avatar_1024.png").convert("RGBA")
-    for size in (32, 180):
-        icon.resize((size, size), Image.LANCZOS).save(os.path.join(ROOT, OUT, f"icon-{size}.png"), optimize=True)
+    # the mod's icon (tools/icon): the sign alone for the tab, the square with its sky for a phone's screen
+    src("work/icon/out/favicon_32.png").save(os.path.join(ROOT, OUT, "icon-32.png"), optimize=True)
+    square = src("work/icon/out/avatar_1024.png").convert("RGB").resize((180, 180), Image.LANCZOS)
+    square.save(os.path.join(ROOT, OUT, "icon-180.png"), optimize=True)
     print("og.jpg", os.path.getsize(os.path.join(ROOT, OUT, "og.jpg")) // 1024, "KB")
 
 
