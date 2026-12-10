@@ -1,5 +1,7 @@
 # Publishes site/public to GitHub Pages.
 # Repository settings: Pages -> Source -> "GitHub Actions".
+# The deploy step now and then fails with "No artifacts named github-pages were found" (GitHub's side):
+# start the run again from the Actions page.
 name: Site
 
 on:
