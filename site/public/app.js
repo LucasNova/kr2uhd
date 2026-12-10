@@ -213,10 +213,38 @@ function renderFeatures(features) {
   }
 }
 
+// The version on the page is that of the last release of the mod on GitHub (its tag, "v0.1.3", and its
+// date). It is asked once per visit; without an answer the page keeps the version written in site.json.
+const RELEASES = "https://api.github.com/repos/LucasNova/kr2uhd/releases/latest";
+
+async function latestRelease() {
+  try {
+    const kept = sessionStorage.getItem("release");
+    if (kept) return JSON.parse(kept);
+    const r = await fetch(RELEASES, { headers: { Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(4000) });
+    if (!r.ok) return null;
+    const data = await r.json();
+    const version = String(data.tag_name || "").replace(/^v/, "");
+    if (!/^\d+(\.\d+)*$/.test(version)) return null;
+    const last = { version, date: String(data.published_at || "").slice(0, 10) };
+    sessionStorage.setItem("release", JSON.stringify(last));
+    return last;
+  } catch {
+    return null;
+  }
+}
+
 function renderRelease(release) {
   const card = $("release-card");
   const ver = el("div", "release__ver");
-  ver.append(el("span", null, "Текущая версия"), el("b", null, release.version));
+  const num = el("b", null, release.version);
+  const when = el("span", "release__date");
+  ver.append(el("span", null, "Текущая версия"), num, when);
+  latestRelease().then((last) => {
+    if (!last) return;
+    num.textContent = last.version;
+    when.textContent = formatDate(last.date);
+  });
   const meta = el("ul", "release__meta");
   for (const [name, value] of [["Нужна игра", release.game]]) {
     const li = el("li");

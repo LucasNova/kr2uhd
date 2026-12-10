@@ -1,13 +1,13 @@
 {
   "links": {
-    "patreon": "",
-    "boosty": "",
+    "patreon": "https://www.patreon.com/cw/kr2uhd",
+    "boosty": "https://boosty.to/npatch",
     "download": "https://github.com/LucasNova/kr2uhd/releases/latest/download/Siyanie.exe",
     "community": "",
     "issues": "https://github.com/LucasNova/kr2uhd/issues"
   },
   "release": {
-    "version": "0.3",
+    "version": "0.1.3",
     "game": "Космические рейнджеры HD: Революция (Steam), сборка 2.1.2500"
   },
   "comparisons": [

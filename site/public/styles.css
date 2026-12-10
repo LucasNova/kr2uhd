@@ -546,6 +546,9 @@ img.logo__glow, img.sub__glow { opacity: 0.6; }
 
 .release__ver { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .release__ver b { font-size: 22px; }
+.release__ver { flex-wrap: wrap; }
+.release__date { flex-basis: 100%; text-align: right; font-size: 12px; }
+.release__date:empty { display: none; }
 
 .release__meta { margin: 14px 0 26px; padding: 0; list-style: none; }
 .release__meta li { padding-top: 12px; border-top: 3px dotted #7f97a3; }
