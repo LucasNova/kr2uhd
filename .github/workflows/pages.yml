@@ -1,7 +1,7 @@
 # Publishes site/public to GitHub Pages.
 # Repository settings: Pages -> Source -> "GitHub Actions".
-# The deploy step now and then fails with "No artifacts named github-pages were found" (GitHub's side):
-# start the run again from the Actions page.
+# Two jobs, as GitHub's own template has it: deploying in the same job right after the upload now and
+# then failed with "No artifacts named github-pages were found" (the artifact was not listed yet).
 name: Site
 
 on:
@@ -20,16 +20,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
