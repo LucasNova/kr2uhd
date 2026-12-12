@@ -1,0 +1,20 @@
+# A release published, edited or deleted: the site is published anew, with the notes of all releases
+# in data/releases.txt (site/releases.py), which the game's window "What's new" reads.
+# The site's workflow is started on main rather than run from here: a release's run belongs to its
+# tag, and only main may deploy to the site.
+name: Release notes
+
+on:
+  release:
+    types: [published, edited, deleted]
+
+permissions:
+  actions: write
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
