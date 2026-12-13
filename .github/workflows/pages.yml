@@ -24,8 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # the notes of all releases, for the game (release-notes.yml starts this workflow after a release)
-      - run: python3 site/releases.py site/public/data/releases.txt
+      # the notes of all releases, for the game, and the newest release's version, for the page
+      # (release-notes.yml starts this workflow after a release)
+      - run: python3 site/releases.py site/public/data/releases.txt --latest site/public/data/release.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/configure-pages@v5

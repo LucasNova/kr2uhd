@@ -11,3 +11,7 @@
 
 # Working notes on the site: kept on disk only.
 /README.md
+
+# Written when the site is published (site/releases.py).
+/public/data/releases.txt
+/public/data/release.json

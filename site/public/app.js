@@ -1,5 +1,5 @@
 // Landing page of the "Сияние" mod. All content comes from data/site.json and
-// data/changelog.json; nothing is loaded from other hosts.
+// data/changelog.json. Another host: GoatCounter counts the visit (its script is in the page).
 
 import { liveGlow } from "./glow.js?v=3.2";
 
@@ -213,22 +213,15 @@ function renderFeatures(features) {
   }
 }
 
-// The version on the page is that of the last release of the mod on GitHub (its tag, "v0.1.3", and its
-// date). It is asked once per visit; without an answer the page keeps the version written in site.json.
-const RELEASES = "https://api.github.com/repos/LucasNova/kr2uhd/releases/latest";
-
+// The version on the page is that of the last release of the mod. The site is built anew after every
+// release, and the build writes it to data/release.json (site/releases.py); without that file (a local
+// copy of the site) the page keeps the version written in site.json.
 async function latestRelease() {
   try {
-    const kept = sessionStorage.getItem("release");
-    if (kept) return JSON.parse(kept);
-    const r = await fetch(RELEASES, { headers: { Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(4000) });
+    const r = await fetch("data/release.json", { cache: "no-cache" });
     if (!r.ok) return null;
-    const data = await r.json();
-    const version = String(data.tag_name || "").replace(/^v/, "");
-    if (!/^\d+(\.\d+)*$/.test(version)) return null;
-    const last = { version, date: String(data.published_at || "").slice(0, 10) };
-    sessionStorage.setItem("release", JSON.stringify(last));
-    return last;
+    const last = await r.json();
+    return /^\d+(\.\d+)*$/.test(last.version) ? last : null;
   } catch {
     return null;
   }

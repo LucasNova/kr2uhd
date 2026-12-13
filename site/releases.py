@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The notes of all releases in one small text file, for the game's window "What's new".
 
-    python site/releases.py <out file> [--from <releases.json>]
+    python site/releases.py <out file> [--latest <release.json>] [--from <releases.json>]
 
 Run by .github/workflows/pages.yml when the site is published; the site is published anew when a
 release is. So the game reads one static file of the site (https://kr2uhd.space/data/releases.txt),
@@ -18,6 +18,9 @@ The file, UTF-8:
 The newest release comes first. The Markdown of the notes is brought to these four kinds of lines here,
 and the characters the game's fonts do not have are replaced: both can be changed without a new game.
 The first public release is left out: the game tells of it itself (UHD\\whatsnew.txt).
+
+--latest writes the version and the date of the newest release, {"version": "0.1.12", "date":
+"2026-12-13"}: the site's page shows them (data/release.json), so it asks GitHub nothing either.
 """
 from __future__ import annotations
 
@@ -102,6 +105,17 @@ def build(releases: list) -> str:
     return '\n'.join(lines) + '\n'
 
 
+def latest(releases: list):
+    """The newest published release: its version and date, or None."""
+    known = [(version_of(r.get('tag_name')), (r.get('published_at') or '')[:10]) for r in releases
+             if not r.get('draft') and not r.get('prerelease')]
+    known = [k for k in known if k[0] is not None]
+    if not known:
+        return None
+    version, date = max(known)
+    return {'version': '.'.join(map(str, version)), 'date': date}
+
+
 def fetch() -> list:
     releases, page = [], 1
     while True:
@@ -120,6 +134,7 @@ def fetch() -> list:
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('out')
+    parser.add_argument('--latest', help='where to write the newest release\'s version and date (JSON)')
     parser.add_argument('--from', dest='source', help='a saved answer of the API instead of asking it')
     args = parser.parse_args()
     if args.source:
@@ -132,6 +147,11 @@ def main():
     with open(args.out, 'w', encoding='utf-8', newline='\n') as f:
         f.write(text)
     print(f'{args.out}: {text.count(chr(10) + "# ")} releases, {len(text.encode("utf-8"))} bytes')
+    last = latest(releases)
+    if args.latest and last:
+        with open(args.latest, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(last, f)
+        print(f'{args.latest}: {last["version"]} of {last["date"]}')
 
 
 if __name__ == '__main__':
